@@ -38,7 +38,9 @@ def write(*args):
 
 
 def language():
-    return getattr(g, "lang", None) or request.cookies.get(cookies["lang"]["name"], cookies["lang"]["default"])
+    # return getattr(g, "lang", None) or request.cookies.get(cookies["lang"]["name"], cookies["lang"]["default"])
+
+    return "ru"
 
 
 @app.before_request
@@ -134,23 +136,23 @@ def index():
     return redirect(url_for("main", lang=language()))
 
 
-@app.route("/<lang>/")
-def main(lang):
+@app.route("/")
+def main(lang = "ru"):
     return render_template_string(load("main.html", "0"))
 
 
-@app.route("/<lang>/documentation/")
-def documentation(lang):
+@app.route("/documentation/")
+def documentation(lang = "ru"):
     return render_template_string(load("documentation.html", "0"))
 
 
-@app.route("/<lang>/download/")
-def download(lang):
+@app.route("/download/")
+def download(lang = "ru"):
     return render_template_string(load("download.html", "0"))
 
 
-@app.route("/<lang>/community/")
-def community(lang):
+@app.route("/community/")
+def community(lang = "ru"):
     return render_template_string(load("community.html", "0"))
 
 
