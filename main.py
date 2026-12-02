@@ -81,6 +81,13 @@ def logger():
     return render_template_string(text, log=log)
 
 
+@app.before_request
+def force():
+    if not request.is_secure and request.headers.get('X-Forwarded-Proto', 'http') != 'https':
+        url = request.url.replace('http://', 'https://', 1)
+
+        return redirect(url, code=301)
+
 
 @app.route("/ru/")
 @app.route("/ru/<path:path>")
