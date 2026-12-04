@@ -24,7 +24,7 @@
         "name": "X. Полная документация о программе и их меню",
         "get": [
             "file",
-            "templates/ru/documentation.html"
+            "templates/documentation.html"
         ]
     },
     {
